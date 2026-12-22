@@ -1,6 +1,7 @@
-/* ==============================
+
+/* =========================================
    GLOBAL STYLES
-============================== */
+========================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
@@ -22,6 +23,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
 body {
@@ -29,6 +31,7 @@ body {
     color: var(--text);
     font-family: 'DM Sans', sans-serif;
     line-height: 1.7;
+    overflow-x: hidden;
 }
 
 a {
@@ -36,9 +39,15 @@ a {
     text-decoration: none;
 }
 
-/* ==============================
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* =========================================
    NAVIGATION
-============================== */
+========================================= */
 
 .header {
     width: 100%;
@@ -86,9 +95,10 @@ a {
     color: var(--accent);
 }
 
-/* ==============================
+
+/* =========================================
    HERO SECTION
-============================== */
+========================================= */
 
 .hero {
     min-height: 620px;
@@ -163,9 +173,10 @@ a {
     transform: translateY(-4px);
 }
 
-/* ==============================
+
+/* =========================================
    GENERAL SECTIONS
-============================== */
+========================================= */
 
 .section {
     max-width: 1200px;
@@ -193,9 +204,10 @@ a {
     margin-bottom: 20px;
 }
 
-/* ==============================
-   SKILLS
-============================== */
+
+/* =========================================
+   SKILLS SECTION
+========================================= */
 
 .skills-grid {
     display: grid;
@@ -229,47 +241,373 @@ a {
     font-size: 14px;
 }
 
-/* ==============================
-   PROJECTS
-============================== */
 
-.project-card {
-    margin-top: 40px;
+/* =========================================
+   PROJECT JOURNAL
+   EDITORIAL CASE STUDY DESIGN
+========================================= */
+
+.projects-section {
+    padding: 120px 30px;
+    border-top: 1px solid var(--border);
+}
+
+.projects-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+
+/* PROJECT SECTION HEADER */
+
+.projects-header {
     max-width: 750px;
-    padding: 40px;
+    margin-bottom: 65px;
+}
+
+.projects-header .section-label {
+    margin-bottom: 22px;
+}
+
+.projects-header h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(36px, 5vw, 54px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+    margin-bottom: 25px;
+}
+
+.projects-intro {
+    max-width: 650px;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+
+/* PROJECT ARTICLE */
+
+.project-article {
+    width: 100%;
+    padding-bottom: 45px;
+    border-bottom: 1px solid var(--border);
+}
+
+
+/* PROJECT META INFORMATION */
+
+.project-article-header {
+    max-width: 850px;
+    margin-bottom: 35px;
+}
+
+.project-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-bottom: 25px;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.meta-divider {
+    width: 4px;
+    height: 4px;
+    flex-shrink: 0;
+    background: var(--muted);
+    border-radius: 50%;
+}
+
+
+/* PROJECT TITLE */
+
+.project-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(34px, 5vw, 56px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+    max-width: 800px;
+    margin-bottom: 18px;
+}
+
+.project-subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* FEATURED PROJECT IMAGE */
+
+.project-featured-image {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 8px;
+    margin-bottom: 55px;
+}
+
+.project-featured-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.6s ease;
+}
+
+.project-featured-image:hover img {
+    transform: scale(1.035);
+}
+
+.image-overlay {
+    position: absolute;
+    right: 25px;
+    bottom: 25px;
+    padding: 12px 18px;
+    background: var(--accent);
+    color: #17110b;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 4px;
     transition: all 0.3s ease;
 }
 
-.project-card:hover {
-    border-color: var(--accent);
-    transform: translateY(-5px);
+.project-featured-image:hover .image-overlay {
+    background: #f5b77c;
 }
 
-.project-category {
-    color: var(--accent) !important;
-    font-size: 11px !important;
+
+/* PROJECT ARTICLE CONTENT */
+
+.project-article-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(250px, 0.8fr);
+    gap: 75px;
+    align-items: start;
+}
+
+.project-main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 55px;
+}
+
+
+/* PROJECT OVERVIEW */
+
+.article-label {
+    color: var(--accent);
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 2px;
-    margin-bottom: 15px !important;
+    margin-bottom: 17px;
 }
 
-.project-card h3 {
+.project-overview h4,
+.project-contribution h4 {
     font-family: 'Space Grotesk', sans-serif;
     font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.project-overview p:not(.article-label) {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+
+/* PROJECT CONTRIBUTIONS */
+
+.contribution-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.contribution-list li {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.contribution-list li > span {
+    flex-shrink: 0;
+    color: var(--accent);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    padding-top: 2px;
+}
+
+.contribution-list strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.contribution-list li p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   PROJECT SIDEBAR
+========================================= */
+
+.project-sidebar {
+    position: sticky;
+    top: 110px;
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.project-info-block {
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+}
+
+.project-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+}
+
+.project-info-item:last-child {
+    margin-bottom: 0;
+}
+
+.project-info-item span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.project-info-item strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* TECHNOLOGY TAGS */
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.project-tags span {
+    display: inline-block;
+    padding: 7px 10px;
+    background: #29231e;
+    color: var(--accent);
+    border: 1px solid #493626;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+
+/* PROJECT WEBSITE LINK */
+
+.project-website-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 18px;
+    background: var(--accent);
+    color: #17110b;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.project-website-link:hover {
+    background: #f5b77c;
+    transform: translateY(-3px);
+}
+
+.project-website-link span {
+    font-size: 17px;
+}
+
+
+/* =========================================
+   PROJECT ARTICLE FOOTER
+========================================= */
+
+.project-article-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 55px;
+    padding-top: 25px;
+    border-top: 1px solid var(--border);
+}
+
+.project-article-footer span {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.project-article-footer a {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.project-article-footer a:hover {
+    color: #ffffff;
+}
+
+
+/* =========================================
+   MORE PROJECTS
+========================================= */
+
+.more-projects {
+    margin-top: 75px;
+    padding: 35px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 8px;
+}
+
+.more-projects .article-label {
     margin-bottom: 12px;
 }
 
-.project-card > p:last-child {
+.more-projects p:last-child {
     color: var(--muted);
-    font-size: 15px;
+    font-size: 14px;
+    line-height: 1.8;
 }
 
-/* ==============================
-   CONTACT
-============================== */
+
+/* =========================================
+   CONTACT SECTION
+========================================= */
 
 .contact {
     padding-top: 120px;
@@ -280,9 +618,10 @@ a {
     max-width: 650px;
 }
 
-/* ==============================
+
+/* =========================================
    FOOTER
-============================== */
+========================================= */
 
 footer {
     padding: 30px;
@@ -292,9 +631,30 @@ footer {
     font-size: 13px;
 }
 
-/* ==============================
+
+/* =========================================
    RESPONSIVE DESIGN
-============================== */
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .project-article-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 45px;
+    }
+
+    .project-sidebar {
+        position: static;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+   MOBILE AND TABLET
+========================================= */
 
 @media (max-width: 768px) {
 
@@ -327,10 +687,33 @@ footer {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .project-card {
-        padding: 25px;
+    .projects-section {
+        padding: 85px 25px;
     }
+
+    .projects-header {
+        margin-bottom: 45px;
+    }
+
+    .project-title {
+        letter-spacing: -1px;
+    }
+
+    .project-featured-image {
+        margin-bottom: 40px;
+    }
+
+    .project-main-content {
+        gap: 40px;
+    }
+
 }
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+   SMALL MOBILE
+========================================= */
 
 @media (max-width: 480px) {
 
@@ -342,8 +725,18 @@ footer {
         font-size: 12px;
     }
 
-    .skills-grid {
-        grid-template-columns: 1fr;
+    .hero {
+        min-height: 500px;
+        padding: 85px 22px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+        letter-spacing: -1.5px;
+    }
+
+    .hero-description {
+        font-size: 15px;
     }
 
     .hero-buttons {
@@ -354,4 +747,88 @@ footer {
     .hero-buttons a {
         text-align: center;
     }
+
+    .section {
+        padding: 65px 22px;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-card {
+        padding: 25px;
+    }
+
+    .projects-section {
+        padding: 75px 20px;
+    }
+
+    .projects-header h2 {
+        font-size: 36px;
+        letter-spacing: -1.5px;
+    }
+
+    .project-title {
+        font-size: 34px;
+    }
+
+    .project-meta {
+        gap: 9px;
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .project-featured-image {
+        aspect-ratio: 4 / 3;
+        margin-bottom: 35px;
+    }
+
+    .image-overlay {
+        right: 12px;
+        bottom: 12px;
+        padding: 10px 13px;
+        font-size: 10px;
+    }
+
+    .project-sidebar {
+        padding: 22px;
+    }
+
+    .project-article-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .more-projects {
+        padding: 25px;
+    }
+
+    .contact {
+        padding-top: 85px;
+        padding-bottom: 85px;
+    }
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
 }
